@@ -1,0 +1,209 @@
+---
+/**
+ * A founder's voice note, inline on the page as an incoming iMessage-style bubble.
+ * Bars are the recording's real loudness and light lime as playback passes them.
+ * Nothing plays until the visitor presses Play.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  seconds: number;
+  peaks: number[]; // 0..1, one per bar
+  who: string; // first name, for the player's label
+}
+
+const { src, seconds, peaks, who } = Astro.props;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const heights = peaks.map((p) => `--h: ${Math.max(0.12, p)}`); // a floor so silent bars still show
+---
+
+<div class="voice-note" role="group" aria-label={`Voice note from ${who}`} data-voice data-seconds={seconds}>
+  <div class="voice-bubble">
+    <button class="voice-play" type="button" aria-label="Play" data-voice-play>
+      <Icon name="play" size={18} class="i-play" />
+      <Icon name="pause" size={18} class="i-pause" />
+    </button>
+    <div class="voice-wave">
+      <span class="bars" aria-hidden="true">{heights.map((h) => <span style={h} />)}</span>
+      <span class="bars lit" aria-hidden="true">{heights.map((h) => <span style={h} />)}</span>
+      <input type="range" min="0" max={seconds} step="0.1" value="0" aria-label="Position" aria-valuetext={`0:00 of ${clock(seconds)}`} data-voice-seek />
+    </div>
+    <span class="voice-time" data-voice-time>{clock(seconds)}</span>
+  </div>
+  <p class="voice-error" role="alert" hidden data-voice-error>The voice note didn't load. Her words are written out below.</p>
+  <audio preload="none" src={src}></audio>
+</div>
+
+<script>
+  const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  document.querySelectorAll<HTMLElement>('[data-voice]').forEach((root) => {
+    const audio = root.querySelector('audio')!;
+    const play = root.querySelector<HTMLButtonElement>('[data-voice-play]')!;
+    const seek = root.querySelector<HTMLInputElement>('[data-voice-seek]')!;
+    const time = root.querySelector<HTMLElement>('[data-voice-time]')!;
+    const error = root.querySelector<HTMLElement>('[data-voice-error]')!;
+    const wave = root.querySelector<HTMLElement>('.voice-wave')!;
+    const total = Number(root.dataset.seconds);
+    let frame = 0;
+
+    // One source of truth for the bars, the slider and the countdown.
+    const paint = () => {
+      const t = audio.currentTime;
+      wave.style.setProperty('--p', String(Math.min(1, t / total)));
+      seek.value = String(t);
+      seek.setAttribute('aria-valuetext', `${clock(t)} of ${clock(total)}`);
+      time.textContent = clock(audio.paused && t === 0 ? total : total - t);
+    };
+    const tick = () => {
+      paint();
+      frame = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      audio.play().catch(() => {}); // a failed load reports through the error event below
+    };
+
+    play.addEventListener('click', () => (audio.paused ? start() : audio.pause()));
+
+    audio.addEventListener('play', () => {
+      root.classList.add('is-playing');
+      play.setAttribute('aria-label', 'Pause');
+      tick();
+    });
+    audio.addEventListener('pause', () => {
+      root.classList.remove('is-playing');
+      play.setAttribute('aria-label', 'Play');
+      cancelAnimationFrame(frame);
+      paint();
+    });
+    audio.addEventListener('ended', () => {
+      audio.currentTime = 0;
+      paint();
+    });
+    audio.addEventListener('error', () => {
+      error.hidden = false;
+      play.disabled = true;
+    });
+
+    seek.addEventListener('input', () => {
+      audio.currentTime = Number(seek.value);
+      paint();
+    });
+    seek.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      audio.currentTime = Math.max(0, Math.min(total, audio.currentTime + step));
+      paint();
+    });
+  });
+</script>
+
+<style>
+  .voice-note {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 26rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Incoming bubble: neutral fill, the tail is the squared bottom-left corner. */
+  .voice-bubble {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.6rem 1rem 0.6rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 1.4rem 1.4rem 1.4rem 0.2rem;
+    background: var(--sand);
+  }
+
+  .voice-play {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+  }
+
+  .voice-play:disabled {
+    background: var(--unlit);
+    cursor: not-allowed;
+  }
+
+  .voice-play :global(.i-pause),
+  .is-playing .voice-play :global(.i-play) {
+    display: none;
+  }
+
+  .is-playing .voice-play :global(.i-pause) {
+    display: block;
+  }
+
+  .voice-wave {
+    --p: 0;
+    position: relative;
+    height: 2.5rem;
+  }
+
+  .bars {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .bars span {
+    flex: 1;
+    height: calc(var(--h) * 100%);
+    border-radius: 2px;
+    background: var(--unlit);
+  }
+
+  /* The lit copy is revealed left to right as playback runs. */
+  .bars.lit {
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+
+  .bars.lit span {
+    background: var(--accent-text);
+  }
+
+  /* The real control: an invisible slider over the bars, so tap, drag and keys all seek. */
+  .voice-wave input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .voice-wave:has(input:focus-visible) {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .voice-time {
+    min-width: 2.6rem;
+    text-align: right;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .voice-error {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+</style>
