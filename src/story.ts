@@ -30,7 +30,7 @@ export const story: {
   behindTheScenes?: { src: ImageMetadata; alt: string };
   helpers: { name: string; what: string; url?: string; logo?: ImageMetadata }[]; // logo: square image in src/assets/logos/, shown in a squircle
 } = {
-  // Steph's story, 2026-11-28: her own car, her mobile mechanic, and her voice note. Awaiting her sign-off on the wording.
+  // Steph's story, 2026-11-28: her own car, her mobile mechanic, and her voice note. Wording approved by Steph 2026-11-28.
   ceoStory: {
     lead: "Steph started RevX.website for a car she loves. Like a lot of people, she's busy, short on time, and her car isn't always parked near where she is. What she needed was a mechanic who'd come to the car.",
     note: {
