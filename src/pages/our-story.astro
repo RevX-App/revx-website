@@ -8,8 +8,10 @@ import BranchGraph from '../components/BranchGraph.astro';
 import Icon from '../components/Icon.astro';
 import { Image } from 'astro:assets';
 import { team } from '../team';
+import VoiceNote from '../components/VoiceNote.astro';
 import OrgChart from '../components/OrgChart.astro';
 import { story } from '../story';
+const ceo = story.ceoStory;
 ---
 
 <Base title="Our story" description="RevX.website is built by five UC San Diego students who learned the hard way that there were better options than the mechanic they went to.">
@@ -41,8 +43,20 @@ import { story } from '../story';
           <h2>Why we started</h2>
         </header>
       </div>
-      <!-- Heading on its own row, so the photo and the story start on the same line. -->
-      <div class:list={['wrap', { split: story.founderCar || import.meta.env.DEV }]}>
+      <!-- Steph's row: her story left, her photo right; it mirrors the founder's row below. -->
+      <div class="wrap split why-row mirror">
+        <div class="prose">
+          <p>{ceo.lead}</p>
+          <VoiceNote src={ceo.voice.src} seconds={ceo.voice.seconds} peaks={ceo.voice.peaks} who="Steph" />
+          <blockquote class="note">
+            {ceo.note.text.map((t) => <p>{t}</p>)}
+            <footer>{ceo.note.by}</footer>
+          </blockquote>
+        </div>
+        <Image class="car why-photo" src={ceo.photo.src} alt={ceo.photo.alt} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 100vw, 46rem" format="webp" quality={78} />
+      </div>
+      <!-- Founder's row: his car left, his note right. -->
+      <div class:list={['wrap why-row', { split: story.founderCar || import.meta.env.DEV }]}>
         <div>
           {
             story.founderCar ? (
@@ -209,6 +223,25 @@ import { story } from '../story';
     height: auto;
     border-radius: 1.5rem;
     border: 1px solid var(--rule-strong);
+  }
+
+  /* Why we started: two stories, zigzagged. Steph's row mirrors the columns so both photos match in size. */
+  .why-row + .why-row {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .mirror {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  @media (max-width: 1000px) {
+    .mirror {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .why-photo {
+      order: -1; /* photo first on phones, as in the row below */
+    }
   }
 
   .prose {

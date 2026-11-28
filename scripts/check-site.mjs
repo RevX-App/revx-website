@@ -73,6 +73,10 @@ check(!/Irvin calicut|CC BY-SA|illustrative/.test(read('dist/mechanics.html')), 
 const story = read('dist/our-story.html');
 for (const t of ["Why we started", "How we're building it", 'The team', "Who's helped us", 'The Basement', 'Triton Web Developers', 'Founder &amp; CEO', 'Co-Founder &amp; CTO', 'Lead Software Engineer', 'Marketing works when you relate.', 'Want to help?'])
   check(story.includes(t.replace("'", '&#39;')) || story.includes(t), `our-story: missing "${t}"`);
+// 2026-11-28: Steph's story with her voice note inline above her quote (no modal).
+for (const t of ['Piqim, I need RevX to work.', 'data-voice', 'steph-voice', "Steph holding her car&#39;s old oil filter"])
+  check(story.includes(t) || story.includes(t.replace('&#39;', "'")), `our-story: missing "${t}"`);
+check(!/<dialog/.test(story), 'our-story: the voice note must stay inline, not in a dialog');
 for (const page of ALL) check(!read(`dist/${page}.html`).includes('data-placeholder'), `${page}: dev placeholder leaked into the build`);
 const org = [...home.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap((m) => [JSON.parse(m[1])].flat()).find((o) => o['@type'] === 'Organization');
 // Sorted: team.ts order is the org chart's, which the schema doesn't care about.
@@ -101,7 +105,8 @@ check(read('dist/our-story.html').includes('href="/contact#investors"'), 'our-st
 check(read('dist/faq.html').includes('damaged'), 'faq: no damage/insurance answer');
 // Renamed to RevX.website (2026-11-25): no bare "RevX" left in visible text, and the wordmark carries the suffix.
 for (const page of ALL) {
-  const text = read(`dist/${page}.html`).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '');
+  // Quotes are exempt: a founder's spoken words keep what she actually said ("RevX").
+  const text = read(`dist/${page}.html`).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->|<blockquote[\s\S]*?<\/blockquote>/g, '').replace(/<[^>]+>/g, '');
   check(!/\bRevX\b(?!\.website)/.test(text), `${page}: visible text still says "RevX"`);
   check(read(`dist/${page}.html`).includes('class="tld'), `${page}: wordmark missing .website`);
 }

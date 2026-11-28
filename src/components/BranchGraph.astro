@@ -237,6 +237,9 @@ const stateLabel = { done: 'Done', now: 'Now', next: 'Next', later: 'Later' };
   @media (max-width: 1000px) {
     /* The graph turns vertical, like git log --graph: main rail left, branch rail beside it. */
     .graph {
+      /* WebKit drops vertical dashed borders that land on a fractional device pixel:
+         1.5px is 4.5px on a 3x iPhone, and the dashed wires vanished. A whole-pixel wire paints. */
+      --wire: 2px;
       --lane: calc(var(--stop) + 1rem); /* branch rail offset */
       grid-template-columns: minmax(0, 1fr);
     }
