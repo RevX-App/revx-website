@@ -1,4 +1,4 @@
-**Effective date:** November 5, 2026
+**Effective date:** December 1, 2026
 
 RevX.website connects vehicle owners with mechanics. It is run by Mustaqim Bin Burhanuddin, in
 California ("RevX.website", "we"). Contact: revxtheapp@gmail.com. RevX.website is for adults 18 and over
@@ -20,6 +20,8 @@ in the United States.
   with the quote, whether only necessary work was done, whether the repair was explained, and
   the repairs done. Mechanic profiles show totals across several owners, never one job. What a
   mechanic says they did is shown to that job's owner. Amounts are not shown to anyone else.
+- **ID verification (mechanics, optional):** a photo of your government ID, a selfie of you
+  holding it, and any certificates you add. See *ID verification* below.
 - **Device:** a push notification token and your notification settings.
 
 We do not use advertising or analytics tools, track you across other companies' apps or
@@ -33,14 +35,34 @@ send account email such as password recovery codes; and comply with the law.
 
 ## AI diagnosis
 
-AI diagnosis is optional. We ask before your first one, and you can turn it off in Account & Security. If you agree, we send Google's
-Gemini service your problem answers, photos and recording. We do not send your name, email
-or location. Google's paid service terms say it does not use this content to improve its
-products, and it may keep it for up to 55 days to detect abuse. Results can be wrong and do
-not replace a hands-on inspection.
+AI diagnosis is optional. We ask before your first diagnosis, and you can turn it
+off in Account & Security. If you agree, we send vehicle details, problem answers,
+and any included photos or recording to Google's Gemini service. The request
+omits your account name, email, and saved location. Avoid including personal
+details in your answers, photos, or recording. Under Google's paid Gemini terms,
+Google does not use this content to improve its products. Google may keep prompts,
+context, and results for up to 55 days for abuse monitoring and related purposes.
+Results can be wrong and do not replace a hands-on inspection.
 
 **AI training:** we do not currently use your data to train AI models. If that changes,
 we will update this policy and ask for your permission first.
+
+## ID verification (mechanics, optional)
+
+Mechanics can choose to get an "ID verified" badge. To do that, you upload a photo of your
+government ID, a selfie of you holding it, and, if you want, up to three trade certificates.
+
+- **Why:** to check you are who you say you are, and to show owners the badge.
+- **Who sees it:** only RevX.website reviewers, through links that expire after a few minutes.
+  It is never shown to other users, never shared, and never sent to an AI service.
+- **What we keep:** we record your submitted display name for the review. When a
+  reviewer decides, we start deleting the files and retry if deletion fails. We
+  also remove abandoned uploads through scheduled cleanup. Once the files are
+  removed, we clear the submitted display name from the review and keep the
+  result, dates, reviewer, and any reason or note given to you. We don't transcribe
+  information from your ID, such as its number or your date of birth.
+- **The badge:** other signed-in users can see whether you are ID verified. Changing your
+  display name removes the badge, and you can verify again.
 
 ## Location
 
@@ -57,7 +79,8 @@ vehicle. That ends if the match is cancelled, and never includes your profile po
 
 ## What other users can see
 
-Your name, photo and bio; for mechanics, your business details and ratings; your problems,
+Your name, photo and bio; for mechanics, your business details, ratings and whether you are
+ID verified; your problems,
 photos and approximate location; your Community activity; and whatever you send in a chat.
 Photos may be accessible to anyone who has their web address, so don't include anything
 you wouldn't want shared, such as a license plate or home address.
@@ -68,7 +91,7 @@ you wouldn't want shared, such as a license plate or home address.
 | --- | --- |
 | Supabase | Database, sign-in, file storage, server functions |
 | Google (Gemini) | AI diagnosis, if you agree |
-| Brevo | Account email |
+| Brevo | Account email, including ID check results |
 | Expo and Apple | Push notifications |
 | Photon (Komoot) | Address search: what you type and an area rounded to about 1 km |
 | Apple Maps | Maps in the iPhone app |
@@ -82,13 +105,14 @@ We may also disclose information if the law requires it, or to protect someone's
 We keep your data until you delete it or your account. You can delete your account in
 **Profile → Account & Security → Delete account**.
 
-**Deleting your account permanently deletes all data tied to you**, including your profile,
-vehicles, problems, photos, recordings, location, messages, reviews, Community posts,
-reports and related records. This also removes shared items from other people's accounts,
-such as your chats and jobs with them, reviews between you, and replies under your posts.
+Deleting your account removes your profile, vehicles, problems, photos, recordings,
+location, messages, reviews, Community posts, reports, and ID verification files
+and records from the live service. Shared items tied to your account may also
+disappear for other users, including chats and jobs. Some copies may remain for
+the purposes below.
 
-These limited copies can last a short time after deletion:
-- **Backups:** manual backups, kept for up to 30 days.
+- **Backups:** manual database backups may retain copies for recovery until we
+  remove the backups.
 - **Providers:** records held by providers under their own terms, such as Google's abuse
   logs (up to 55 days) and email delivery logs.
 - **Legal requirements:** anything the law requires us to keep, only as long as required.
@@ -108,5 +132,6 @@ not for anyone under 18. If you think a minor has an account, contact us and we'
 
 ## Changes
 
-We'll post changes here and update the date. For important changes, we'll tell you in the
-app first. We won't apply a major change to data we already hold without your permission.
+We'll post changes here and update the date. For important changes, we'll show
+signed-in users a notice in the app. We won't apply a major change to data we
+already hold without your permission.

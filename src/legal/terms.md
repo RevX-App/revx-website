@@ -1,4 +1,4 @@
-**Effective date:** November 5, 2026
+**Effective date:** December 1, 2026
 
 These terms are an agreement between you and Mustaqim Bin Burhanuddin, who runs RevX.website
 ("RevX.website", "we"). Contact: revxtheapp@gmail.com. By using RevX.website, you agree to them and to
@@ -14,11 +14,22 @@ is misused. You're responsible for activity on your account.
 
 RevX.website helps owners and mechanics find each other. Mechanics are independent, not our
 employees or agents. **We don't provide repairs and aren't part of any agreement between you.
-We don't verify licenses, insurance, qualifications, identity, reviews or the accuracy of
-listings.** Do your own checks before hiring someone or meeting them.
+We don't verify licenses, insurance, qualifications, reviews or the accuracy of listings.**
+An "ID verified" badge means only that we checked a mechanic's photo ID (see below). Do your
+own checks before hiring someone or meeting them.
 
 Mechanics are responsible for following the law, including any licensing, registration,
 estimate and insurance rules. Owners are responsible for deciding whether to accept work.
+
+## ID verification
+
+Mechanics can choose to verify their identity with a photo ID and a selfie. **The "ID verified"
+badge means only that the ID looked genuine and unexpired, matched the selfie, and showed
+someone 18 or over whose name plausibly matches their profile.** It is not an endorsement of
+their skill, licensing, insurance or the quality of their work. Mechanics must be 18 or older.
+Submitting a false document or someone else's document may result in suspension
+or account termination. We may remove a badge at any time. Changing your display
+name removes it.
 
 ## Payments
 
@@ -48,7 +59,7 @@ train AI models on it; see the Privacy Policy.
 
 Don't post or send anything illegal, threatening, harassing, hateful, sexually explicit or
 exploitative; intimate images of anyone without consent; anything involving minors in a sexual
-way; others' private information; spam, scams or false reviews. Don't impersonate anyone, get
+way; others' private information; spam, scams or false reviews. Don't impersonate anyone, submit false documents, get
 around blocks or limits, access other people's data, scrape, or interfere with the service.
 
 You can report content or users and block users in the app, or email us. We aim to review
