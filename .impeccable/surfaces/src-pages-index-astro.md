@@ -11,7 +11,7 @@ Home page of the RevX landing site (single page, plus placeholder /privacy and /
 
 ## Audience and action
 
-Vehicle owners and mechanics around UCSD / San Diego, equal standing; pitch judges read over their shoulder. Primary action: Open RevX (hosted web app, URL is a placeholder constant). Mechanics take the same link; the founding-mechanic offer is "first 100 mechanics free forever". No store badges ("coming to iOS & Android").
+Vehicle owners and mechanics around UCSD / San Diego, equal standing; pitch judges read over their shoulder. Primary action: Open RevX (hosted web app, URL is a placeholder constant). Mechanics take the same link; the founding-mechanic offer is "first 100 mechanics free forever". The iPhone app is live (2026-12-03): the store-badge row (App Store + our Browser badge, with Google Play added once listed) is the hero's action and the mechanics band's action (mechanics get a sentence-case line below the hero row), and the App Store badge sits beside the Start button in the close band, Safari gets the Smart App Banner, and /download holds the badge, a QR code and Android's "coming soon to Google Play" line. No Google Play badge until there is a listing.
 
 ## Proof and content
 

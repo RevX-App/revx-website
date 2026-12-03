@@ -3,6 +3,7 @@
 import Mark from '../assets/revx-mark.svg';
 import Wordmark from './Wordmark.astro';
 import { NAV } from '../nav';
+import StoreBadges from './StoreBadges.astro';
 ---
 
 <footer class="site-footer foot">
@@ -17,7 +18,9 @@ import { NAV } from '../nav';
     <nav aria-label="Pages">
       {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>
+    <StoreBadges />
     <nav aria-label="Legal">
+      <a href="/download">Get the app</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/support">Support</a>

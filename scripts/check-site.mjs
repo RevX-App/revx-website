@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 
 const NAV = { index: '/', 'how-it-works': '/how-it-works', mechanics: '/mechanics', 'our-story': '/our-story', faq: '/faq', contact: '/contact' };
-const ALL = [...Object.keys(NAV), 'privacy', 'terms', 'support'];
+const ALL = [...Object.keys(NAV), 'privacy', 'terms', 'support', 'download'];
 const fails = [];
 const check = (ok, msg) => ok || fails.push(msg);
 
@@ -62,11 +62,15 @@ check(read('dist/faq.html').includes('id="trust"'), 'faq: no #trust group');
 check(read('dist/faq.html').includes('Trust &amp; safety'), 'faq: no Trust & safety heading');
 check(read('dist/our-story.html').includes('Jaynie Schnell'), 'our-story: Jaynie missing');
 // P4: one recruitment headline on Home and /mechanics; the stock photo and its credit are gone.
-const MECH = ['Turn wrenches in San Diego?', 'Keep 100% of your quotes during launch.', 'No lead fees. No pay-to-rank.', 'Join as a founding mechanic', 'A founder reviews every mechanic who signs up.'];
+const MECH = ['Turn wrenches in San Diego?', 'Keep 100% of your quotes during launch.', 'No lead fees. No pay-to-rank.'];
 for (const t of MECH) {
   check(home.includes(t), `index: mechanic CTA missing "${t}"`);
   check(read('dist/mechanics.html').includes(t), `mechanics: missing "${t}"`);
 }
+// Store-badge rows (2026-12-03): the band and the join panel act through badges; Home's hero keeps the mechanic line.
+check(home.includes('Join as a founding mechanic'), 'index: hero mechanic route missing');
+check(read('dist/mechanics.html').includes('A founder reviews every mechanic who signs up.'), 'mechanics: founder-review note missing');
+for (const pg of ['index', 'mechanics', 'download']) check(read(`dist/${pg}.html`).includes('aria-label="Open RevX.website in your browser"'), `${pg}: browser badge missing`);
 for (const t of ['Earnings', 'Flexibility', 'Customers', 'Fair access']) check(read('dist/mechanics.html').includes(t), `mechanics: missing "${t}"`);
 check(!/Irvin calicut|CC BY-SA|illustrative/.test(read('dist/mechanics.html')), 'mechanics: stock photo or credit still present');
 // P5: Our Story sections, real titles, and no dev-only placeholder in the build.
@@ -83,7 +87,7 @@ const org = [...home.matchAll(/<script type="application\/ld\+json">(.*?)<\/scri
 check(JSON.stringify(org?.founder?.map((f) => f.name).sort()) === '["Mustaqim Bin Burhanuddin","Stephanie Kovalchuk-Lum"]', `index: founders are ${JSON.stringify(org?.founder?.map((f) => f.name))}`);
 // 2026-11-25: five stops; the apps branch off "App live" and merge into the San Diego launch.
 // 2026-11-25: same shape as Our Story: recruiting and marketing side by side, then the apps (in progress).
-for (const t of ['App live in your browser', 'Recruiting mechanics', 'Marketing', 'Social media and events', 'In progress', 'iOS &amp; Android apps', 'Launch in the San Diego area', 'Launch across SoCal', 'class="graph"', "We'll mark a stop done only when it's actually running."])
+for (const t of ['App live in your browser', 'Recruiting mechanics', 'Marketing', 'Social media and events', 'In progress', 'iPhone app', 'Android app', 'Launch in the San Diego area', 'Launch across SoCal', 'class="graph"', "We'll mark a stop done only when it's actually running."])
   check(home.includes(t) || home.includes(t.replaceAll("'", '&#39;')), `index: progress strip missing "${t}"`);
 for (const gone of ['Verified mechanics', 'OBD-II', 'VIN scanner'])
   check(!home.includes(gone), `index: still lists "${gone}"`);
@@ -91,13 +95,20 @@ check(!/OBD|verified mechanics|insurance/i.test(read('dist/llms.txt')), 'llms.tx
 check(!read('dist/our-story.html').includes('class="press-slot'), 'our-story: empty press slot ships to production');
 // One shared inbox; founders' personal addresses stay off the public site.
 check(read('dist/contact.html').includes('revxtheapp@gmail.com'), 'contact: shared inbox missing');
+// App Store: badge links the listing, Safari gets the Smart Banner, /download carries the QR and Android's coming-soon line.
+const STORE = 'https://apps.apple.com/us/app/revx-website/id6831411289';
+for (const pg of ['index', 'mechanics', 'download']) check(read(`dist/${pg}.html`).includes(`href="${STORE}"`), `${pg}: App Store badge missing`);
+check(read('dist/index.html').includes('name="apple-itunes-app" content="app-id=6831411289"'), 'index: Smart App Banner meta missing');
+const dl = read('dist/download.html');
+check(dl.includes('QR code that opens RevX.website on the App Store'), 'download: QR missing');
+check(dl.includes('Coming soon to Google Play'), 'download: Android coming-soon missing');
+check(read('dist/sitemap.xml').includes('/download</loc>'), 'sitemap: /download missing');
 for (const page of ALL) check(!/stefania\.ua04@|mbinburhanuddin@/.test(read(`dist/${page}.html`)), `${page}: personal email exposed`);
 check(read('dist/faq.html').includes('years of experience'), 'faq: vetting answer lacks what profiles show');
-// Persona pass (2026-11-25): phone line, owner expectations, plain mechanic copy, investors, damage answer.
+// Persona pass (2026-11-25): phone line, plain mechanic copy, investors, damage answer.
 for (const page of ['index', 'mechanics', 'contact']) check(read(`dist/${page}.html`).includes('href="tel:+16197805799"'), `${page}: no call/text line`);
-check(home.includes('Post today, and we&#39;ll match you as mechanics near you sign up.') || home.includes("Post today, and we'll match you as mechanics near you sign up."), 'index: no owner expectation line');
 const mech = read('dist/mechanics.html');
-for (const t of ['Free to join', 'How to join', 'no download', 'how far you']) check(mech.includes(t), `mechanics: missing "${t}"`);
+for (const t of ['Free to join', 'How to join', 'or the iPhone app', 'how far you']) check(mech.includes(t), `mechanics: missing "${t}"`);
 check(!mech.includes('service radius'), 'mechanics: still says "service radius"');
 const contact = read('dist/contact.html');
 for (const t of ['For investors', 'raising', 'id="investors"']) check(contact.includes(t), `contact: missing "${t}"`);
@@ -125,7 +136,7 @@ check(llms.includes('(formerly RevX)') && !llms.includes('formerly RevX.website'
 const homeOrg = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => [JSON.parse(m[1])].flat()).find((o) => o['@type'] === 'Organization');
 check(JSON.stringify(homeOrg?.alternateName) === '["RevX","RevX car repair"]', `index: alternateName is ${JSON.stringify(homeOrg?.alternateName)}`);
 // Our Story 2026-11-25: dated branch timeline, founder's story, no press section, Jaynie's site.
-for (const t of ['Published our promotional website', 'Built and launched the web app', 'Recruiting mechanics', 'Launch on iOS &amp; Android', 'More to come', '$4,000', 'jaynie.me', 'class="graph"'])
+for (const t of ['Published our promotional website', 'Built and launched the web app', 'Recruiting mechanics', 'Launched on the App Store', 'Android on Google Play', 'More to come', '$4,000', 'jaynie.me', 'class="graph"'])
   check(story.includes(t), `our-story: missing "${t}"`);
 check(!story.includes('In the press'), 'our-story: press section is back without press');
 for (const page of ALL) check(!/free forever/i.test(read(`dist/${page}.html`)), `${page}: still promises "free forever"`);

@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import mustangHero from '../assets/heroes/mustang-hero.jpg';
 import { Image } from 'astro:assets';
-import Icon from '../components/Icon.astro';
 import swipe from '../assets/screens/swipe.png';
-import { APP_URL, PHONE, MECHANIC_PITCH as pitch } from '../config';
+import { PHONE, MECHANIC_PITCH as pitch } from '../config';
+import StoreBadges from '../components/StoreBadges.astro';
 // Approved 2026-11-24: marketing's four angles, each limited to what the app does today.
 const mechSpec = [
   { name: 'Earnings', body: 'Keep 100% of your quotes during launch. You set the price in your quote; the owner pays you directly.' },
@@ -16,7 +16,7 @@ const mechSpec = [
 
 // Approved 2026-11-25: what happens after tapping Join, in plain words.
 const joinSteps = [
-  'Sign up in your browser, no download.',
+  'Sign up in your browser or the iPhone app.',
   "Add your shop, your skills and how far you'll travel.",
   'A founder checks your details and gets in touch.',
 ];
@@ -50,9 +50,7 @@ const joinSteps = [
               We're hand-recruiting independent mobile mechanics, students who wrench on the side, and
               small shops across San Diego.
             </p>
-            <a class="btn btn-primary" href={APP_URL}>
-              {pitch.cta} <Icon name="arrow" size={18} />
-            </a>
+            <StoreBadges />
             <p class="founding-note">{pitch.note}</p>
             <p class="founding-note">
               Questions? Call or text <a href={`tel:${PHONE.tel}`}>{PHONE.display}</a>

@@ -1,0 +1,30 @@
+---
+/**
+ * Apple's official "Download on the App Store" badge (developer.apple.com artwork, unmodified).
+ * Third-party mark: it keeps Apple's black and white and sits outside the palette rules.
+ */
+import Badge from '../assets/app-store-badge.svg';
+import { APP_STORE_URL } from '../config';
+---
+
+<a class="store-badge" href={APP_STORE_URL} aria-label="Download RevX.website on the App Store">
+  <Badge aria-hidden="true" />
+</a>
+
+<style>
+  .store-badge {
+    display: inline-flex;
+    border-radius: 0.5rem;
+  }
+
+  /* Matches .btn's 3rem height; Apple's floor is 40px on screen. */
+  .store-badge :global(svg) {
+    display: block;
+    height: 3rem;
+    width: auto;
+  }
+
+  .store-badge:hover {
+    filter: brightness(1.25);
+  }
+</style>

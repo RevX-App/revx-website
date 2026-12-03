@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "helvetica neue",
+        "createdAt": "2026-12-03T18:33:27.158Z",
+        "reason": "Browser badge mirrors Apple/Google store-badge type so the row reads as one set; user asked for a badge similar in style to the store badges (2026-12-03)"
+      }
+    ]
+  }
+}

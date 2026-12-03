@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
+import BrowserBadge from '../components/BrowserBadge.astro';
+import porscheHero from '../assets/heroes/porsche-hero.jpeg';
+import Qr from '../assets/app-store-qr.svg';
+import { APP_STORE_URL } from '../config';
+---
+
+<Base title="Download the app" description="Get RevX.website for iPhone on the App Store. Android is coming soon to Google Play, and RevX.website runs in any browser today.">
+  <PageHead title="Get the app" lede="RevX.website for iPhone is on the App Store. Android is on its way." photo={porscheHero} />
+  <main>
+    <section>
+      <div class="wrap split get">
+        <div class="platform">
+          <header class="sec-head">
+            <h2>iPhone</h2>
+            <p class="lede">Post a problem, get the AI read, match with a mechanic, and chat, all from your phone.</p>
+          </header>
+          <AppStoreBadge />
+          <figure class="panel-glass qr">
+            <Qr role="img" aria-label="QR code that opens RevX.website on the App Store" />
+            <figcaption>
+              On a computer? Point your iPhone camera here.
+              <a href={APP_STORE_URL}>Or open the App Store link</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Dashed = not built yet, per DESIGN.md. No Google Play badge until there's a listing to link to. -->
+        <div class="platform">
+          <header class="sec-head">
+            <h2>Android</h2>
+            <p class="lede">Coming soon to Google Play. Until then, RevX.website works in your phone's browser, with nothing to install.</p>
+          </header>
+          <p class="soon">Google Play · Coming soon</p>
+          <BrowserBadge />
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .get {
+    align-items: start;
+  }
+
+  .platform {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .platform .sec-head {
+    margin-bottom: 0;
+  }
+
+  .qr {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    max-width: 26rem;
+  }
+
+  .qr svg {
+    flex: none;
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .qr figcaption {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--body);
+  }
+
+  /* Same height and shape as the App Store badge, but unlit: there's nothing to download yet. */
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin: 0;
+    padding-inline: 1.25rem;
+    border: 1.5px dashed var(--unlit);
+    border-radius: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Phones can't scan their own screen; the badge above does the job. */
+  @media (max-width: 640px) {
+    .qr {
+      display: none;
+    }
+  }
+</style>

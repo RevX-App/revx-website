@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 // Only indexable pages; the legal placeholders are noindex until their real text ships.
-const PATHS = ['/', '/how-it-works', '/mechanics', '/our-story', '/faq', '/contact'];
+const PATHS = ['/', '/how-it-works', '/mechanics', '/our-story', '/faq', '/contact', '/download'];
 
 export const GET: APIRoute = ({ site }) =>
   new Response(
