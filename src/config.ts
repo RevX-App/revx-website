@@ -4,6 +4,12 @@
  */
 export const APP_URL: string = import.meta.env.PUBLIC_APP_URL || '/app';
 
+/** The iPhone app. The id also feeds Safari's Smart App Banner in Base.astro. Android isn't out yet. */
+export const APP_STORE_ID = '6831411289';
+export const APP_STORE_URL = `https://apps.apple.com/us/app/revx-website/id${APP_STORE_ID}`;
+/** Empty until the Android listing exists. Set it and the Google Play badge joins every StoreBadges row. */
+export const PLAY_STORE_URL = '';
+
 /** The one public inbox, shared by the founders (no paid domain yet). Support uses it too. */
 export const CONTACT_EMAIL = 'revxtheapp@gmail.com';
 

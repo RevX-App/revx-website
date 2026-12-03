@@ -1,0 +1,59 @@
+---
+/**
+ * Our own badge for the web app, drawn to sit beside the store badges: same black plate, grey rim,
+ * 3rem height and two-line label. It borrows the badges' system type on purpose, so the row reads as one set.
+ */
+import Icon from './Icon.astro';
+import { APP_URL } from '../config';
+---
+
+<a class="browser-badge" href={APP_URL} aria-label="Open RevX.website in your browser">
+  <Icon name="globe" size={26} />
+  <span class="text" aria-hidden="true">
+    <span class="small">Open in your</span>
+    <span class="big">Browser</span>
+  </span>
+</a>
+
+<style>
+  .browser-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 3rem;
+    padding: 0 1rem 0 0.75rem;
+    border: 1px solid #a6a6a6;
+    border-radius: 0.5rem;
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+    text-decoration: none;
+  }
+
+  .browser-badge:hover {
+    color: #fff;
+    filter: brightness(1.25);
+  }
+
+  /* The brand mark on our plate, as Apple's logo and Google's colours are on theirs. */
+  .browser-badge :global(svg) {
+    color: var(--accent);
+  }
+
+  .text {
+    display: grid;
+    line-height: 1;
+  }
+
+  .small {
+    font-size: 0.6875rem;
+    letter-spacing: 0.01em;
+  }
+
+  .big {
+    margin-top: 0.1rem;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+</style>

@@ -415,6 +415,9 @@ Dashed urgent 1px border, 4px corner, urgent label caps. Marks content that must
 ### Start Button
 The closing action: an 8.5rem circle with an accent to accent-text gradient ring, a flat panel face, "OPEN" in 800-weight heading caps and "REVX" in lime at 0.24em tracking. Scales to 1.03 on hover and 0.98 on press.
 
+### Store Badges
+One download row (`StoreBadges.astro`), always in this order: Apple's official black "Download on the App Store" badge (developer.apple.com artwork, unmodified); Google's official "Get it on Google Play" badge (cropped to its own edge only), which renders only once `PLAY_STORE_URL` is set; then our own Browser badge ("Open in your / Browser", a lime globe icon as the brand mark, black plate, #a6a6a6 rim, 0.5rem corner) that opens the web app. All three are 3rem tall, and the row wraps with a 0.75rem gap. These are third-party marks, or drawn to match them: they keep black, white and system type and are exempt from the One Accent Rule and the Barlow-only type rule. Never put "coming soon" on Google's badge; until the listing exists, Android shows only on /download, as a not-built chip (dashed unlit rim, muted caps). The row is the action in the Home hero (with "Fix cars? Join as a founding mechanic" on its own sentence-case line below), the Home mechanics band (with one small line holding the phone number and the /mechanics link), the /mechanics join panel and the footer. The Home close band keeps the round Start button beside the App Store badge alone, because Start already opens the web app.
+
 ## Do's and Don'ts
 
 ### Do:

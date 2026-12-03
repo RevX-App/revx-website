@@ -8,7 +8,8 @@ import { Image } from 'astro:assets';
 import garage from '../assets/garage-hero.png';
 import swipe from '../assets/screens/swipe.png';
 import Icon from './Icon.astro';
-import { APP_URL } from '../config';
+import StoreBadges from './StoreBadges.astro';
+import { MECHANIC_PITCH } from '../config';
 ---
 
 <section class="hero" id="top">
@@ -33,13 +34,11 @@ import { APP_URL } from '../config';
         mechanics who want the job.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href={APP_URL}>Open RevX.website</a>
-        <a class="quiet" href="/mechanics">
-          I'm a mechanic <Icon name="arrow" size={18} />
-        </a>
+        <StoreBadges />
       </div>
-      <p class="platforms">
-        Mechanics are joining now. Post today, and we'll match you as mechanics near you sign up. Runs in your browser; iOS &amp; Android coming.
+      <!-- Mechanics get their own line, so the action row speaks to owners only. -->
+      <p class="mech-route">
+        Fix cars? <a href="/mechanics">{MECHANIC_PITCH.cta} <Icon name="arrow" size={18} /></a>
       </p>
     </div>
 
@@ -114,28 +113,20 @@ import { APP_URL } from '../config';
     margin-top: 2rem;
   }
 
-  .quiet {
+  .mech-route {
+    margin-top: 1.25rem;
+    color: var(--body);
+    font-size: 1.0625rem;
+  }
+
+  .mech-route a {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     min-height: 2.75rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.125rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--heading);
-  }
-
-  .quiet:hover {
+    font-weight: 600;
     color: var(--accent-text);
-  }
-
-  .platforms {
-    margin-top: 1rem;
-    color: var(--muted);
-    font-size: 0.9375rem;
+    text-underline-offset: 0.2em;
   }
 
   /* The screen sits in a thin bezel, like the app's own phone frame on desktop. */
@@ -176,10 +167,6 @@ import { APP_URL } from '../config';
   @media (max-width: 640px) {
     .hero {
       padding-top: 2rem;
-    }
-
-    .actions .btn {
-      flex: 1 1 auto;
     }
   }
 </style>

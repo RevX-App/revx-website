@@ -58,15 +58,16 @@ export const story: {
   },
   // Cropped below the car on the upper lift: its license plate isn't ours to publish.
   founderCar: { src: brokenCar, alt: "Mustaqim's car on the lift at the repair shop." },
-  // Confirmed 2026-11-25. Marketing and recruiting run side by side, then merge into the app-store launch.
+  // Confirmed 2026-11-25. Marketing and recruiting run side by side, then merge into the App Store launch; Android follows.
   milestones: [
     { name: 'Founded', label: 'Apr 2026', state: 'done', col: 1, lane: 'main' },
     { name: 'Published our promotional website', label: 'Oct 2026', state: 'done', col: 2, lane: 'main' },
     { name: 'Built and launched the web app', label: 'Nov 2026', state: 'done', col: 3, lane: 'main', fork: true },
     { name: 'Marketing', label: 'Dec 2026', state: 'now', col: 4, lane: 'main', parallel: true },
     { name: 'Recruiting mechanics', label: 'Dec 2026', state: 'now', col: 4, lane: 'branch' },
-    { name: 'Launch on iOS & Android', label: 'In progress', state: 'next', col: 5, lane: 'main' },
-    { name: 'More to come', label: 'Later', state: 'later', col: 6, lane: 'main', last: true },
+    { name: 'Launched on the App Store', label: 'Live', state: 'done', col: 5, lane: 'main' },
+    { name: 'Android on Google Play', label: 'In progress', state: 'next', col: 6, lane: 'main' },
+    { name: 'More to come', label: 'Later', state: 'later', col: 7, lane: 'main', last: true },
   ],
   // Cropped to the video tiles only: the original shows the Meet link, tabs and internal notes.
   behindTheScenes: { src: teamCall, alt: 'RevX.website teammates on a Google Meet video call.' },

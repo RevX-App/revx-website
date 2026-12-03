@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import { APP_URL, SITE, PHONE, MECHANIC_PITCH as pitch } from '../config';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
+import StoreBadges from '../components/StoreBadges.astro';
 import { team } from '../team';
 import OrgChart from '../components/OrgChart.astro';
 import Portrait from '../components/Portrait.astro';
@@ -50,14 +52,15 @@ const trust: { icon: IconName; name: string; body: string }[] = [
 
 // Revised 2026-11-25. No dates; a stop is marked done only when it's actually running.
 // Same shape as Our Story's "So far": marketing (top) and recruiting (branch) run side by side off "App live",
-// then merge into the apps (in progress). `col` is the desktop column.
+// then merge into the iPhone app (live); Android follows. `col` is the desktop column.
 const stops: Stop[] = [
   { name: 'App live in your browser', body: 'Post a problem, match and book at revx.website today.', state: 'done', col: 1, lane: 'main', fork: true },
   { name: 'Marketing', body: 'Social media and events, getting the word out around campus.', state: 'now', col: 2, lane: 'main', parallel: true },
   { name: 'Recruiting mechanics', body: "We're onboarding founding mechanics around UC San Diego.", state: 'now', col: 2, lane: 'branch' },
-  { name: 'iOS & Android apps', label: 'In progress', body: 'Coming to the App Store and Google Play.', state: 'next', col: 3, lane: 'main' },
-  { name: 'Launch in the San Diego area', body: 'Starting with UCSD and La Jolla, then the rest of the city.', state: 'next', col: 4, lane: 'main' },
-  { name: 'Launch across SoCal', body: 'More of Southern California.', state: 'later', col: 5, lane: 'main', last: true },
+  { name: 'iPhone app', label: 'Live', body: 'On the App Store now.', state: 'done', col: 3, lane: 'main' },
+  { name: 'Android app', label: 'In progress', body: 'Coming soon to Google Play.', state: 'next', col: 4, lane: 'main' },
+  { name: 'Launch in the San Diego area', body: 'Starting with UCSD and La Jolla, then the rest of the city.', state: 'next', col: 5, lane: 'main' },
+  { name: 'Launch across SoCal', body: 'More of Southern California.', state: 'later', col: 6, lane: 'main', last: true },
 ];
 
 const UCSD = { '@type': 'CollegeOrUniversity', name: 'University of California San Diego', url: 'https://ucsd.edu' };
@@ -168,14 +171,12 @@ const schema = [
           <p class="mech-support">{pitch.support}</p>
         </div>
         <div class="mech-actions">
-          <a class="btn mech-join" href={APP_URL}>
-            {pitch.cta} <Icon name="arrow" size={18} />
-          </a>
-          <p class="mech-note">{pitch.note}</p>
+          <StoreBadges />
           <p class="mech-note">
             Questions? Call or text <a class="mech-tel" href={`tel:${PHONE.tel}`}>{PHONE.display}</a>
+            <span aria-hidden="true"> · </span>
+            <a class="mech-more" href="/mechanics">How it works for mechanics</a>
           </p>
-          <a class="mech-more" href="/mechanics">How RevX.website works for mechanics</a>
         </div>
       </div>
     </section>
@@ -238,13 +239,14 @@ const schema = [
       <div class="wrap close-inner">
         <div>
           <h2>Your car's telling you something.</h2>
-          <p class="lede">Find out what, and who should fix it. Runs in your browser today; iOS and Android are coming.</p>
+          <p class="lede">Find out what, and who should fix it. Runs in your browser and on iPhone today; Android is coming soon to Google Play.</p>
         </div>
         <div class="close-actions">
           <a class="start" href={APP_URL}>
             <span class="start-main">Open</span>
             <span class="start-sub">RevX<span class="start-tld">.website</span></span>
           </a>
+          <AppStoreBadge />
         </div>
       </div>
     </section>
@@ -439,7 +441,7 @@ const schema = [
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     gap: clamp(2rem, 5vw, 5rem);
-    align-items: end;
+    align-items: center;
   }
 
   .mech-cta h2 {
@@ -460,12 +462,7 @@ const schema = [
   .mech-actions {
     display: grid;
     justify-items: start;
-    gap: 0.75rem;
-  }
-
-  .mech-join {
-    background: var(--on-accent);
-    color: var(--accent);
+    gap: 1rem;
   }
 
   .mech-note {
@@ -480,9 +477,6 @@ const schema = [
 
   .mech-more,
   .mech-more:hover {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
     color: var(--on-accent);
     font-weight: 600;
   }

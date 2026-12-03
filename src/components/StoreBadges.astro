@@ -1,0 +1,46 @@
+---
+/**
+ * The site's download row: App Store, Google Play once it has a listing, then the web app.
+ * Official store artwork is used unmodified (cropped to its own edge for the Play PNG); see DESIGN.md "Store Badges".
+ */
+import AppStoreBadge from './AppStoreBadge.astro';
+import BrowserBadge from './BrowserBadge.astro';
+import playBadge from '../assets/google-play-badge.png';
+import { PLAY_STORE_URL } from '../config';
+---
+
+<div class="store-badges">
+  <AppStoreBadge />
+  {
+    PLAY_STORE_URL && (
+      <a class="play-badge" href={PLAY_STORE_URL} aria-label="Get RevX.website on Google Play">
+        <img src={playBadge.src} width={playBadge.width} height={playBadge.height} alt="" />
+      </a>
+    )
+  }
+  <BrowserBadge />
+</div>
+
+<style>
+  .store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .play-badge {
+    display: inline-flex;
+    border-radius: 0.5rem;
+  }
+
+  .play-badge img {
+    display: block;
+    height: 3rem;
+    width: auto;
+  }
+
+  .play-badge:hover {
+    filter: brightness(1.25);
+  }
+</style>
