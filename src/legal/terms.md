@@ -1,4 +1,4 @@
-**Effective date:** December 1, 2026
+**Effective date:** December 12, 2026
 
 These terms are an agreement between you and Mustaqim Bin Burhanuddin, who runs RevX.website
 ("RevX.website", "we"). Contact: revxtheapp@gmail.com. By using RevX.website, you agree to them and to
@@ -14,9 +14,11 @@ is misused. You're responsible for activity on your account.
 
 RevX.website helps owners and mechanics find each other. Mechanics are independent, not our
 employees or agents. **We don't provide repairs and aren't part of any agreement between you.
-We don't verify licenses, insurance, qualifications, reviews or the accuracy of listings.**
-An "ID verified" badge means only that we checked a mechanic's photo ID (see below). Do your
-own checks before hiring someone or meeting them.
+We don't verify licenses, insurance, qualifications, reviews or the accuracy of listings,
+except for the limited badge checks described below.** Details marked "provider-stated", such
+as a warranty, insurance or a license number, are the mechanic's own claims, and we don't check
+them. How well a mechanic's listed services fit your request is based on what they told us. Do
+your own checks before hiring someone or meeting them.
 
 Mechanics are responsible for following the law, including any licensing, registration,
 estimate and insurance rules. Owners are responsible for deciding whether to accept work.
@@ -30,6 +32,13 @@ their skill, licensing, insurance or the quality of their work. Mechanics must b
 Submitting a false document or someone else's document may result in suspension
 or account termination. We may remove a badge at any time. Changing your display
 name removes it.
+
+**A "Certified · Verified" badge means only that one of our reviewers looked at a certificate
+the mechanic uploaded during ID verification, and that it appeared genuine and in the
+mechanic's name.** The badge shows the type, issuer, review date and any expiry date. We don't
+contact the issuer to confirm it, and we don't check whether it is still valid after we review
+it. It is not an endorsement of the mechanic's skill or work. The badge stops showing after
+its expiry date and is removed if the mechanic changes their display name.
 
 ## Payments
 
