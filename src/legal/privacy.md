@@ -1,4 +1,4 @@
-**Effective date:** December 1, 2026
+**Effective date:** December 12, 2026
 
 RevX.website connects vehicle owners with mechanics. It is run by Mustaqim Bin Burhanuddin, in
 California ("RevX.website", "we"). Contact: revxtheapp@gmail.com. RevX.website is for adults 18 and over
@@ -8,30 +8,59 @@ in the United States.
 
 - **Account:** email, password (stored by our provider in protected form), display name,
   account type, optional photo, bio and ZIP code.
-- **Mechanic details:** business name, service area and radius, specialties, repairs and makes
-  offered, year started, where you work, stated prices and pricing text.
+- **Mechanic details:** business name, service area and radius, specialties, services and makes
+  offered, year started, whether you work at a shop, travel to customers, or both, stated
+  prices and pricing text.
+- **Details mechanics state themselves (optional):** whether you offer a warranty and its
+  terms, whether you are insured, and ASE, BAR or license numbers. We show these as
+  "provider-stated". We don't check them.
 - **Vehicles:** make, model, year, color, nickname, type, engine type, mileage and photos.
-- **Problems:** descriptions, your answers, urgency, photos and any sound recording you
-  add. A recording can capture nearby voices, so please avoid talking during it.
+- **Problems:** descriptions, your answers, urgency, the service you need if you choose one,
+  photos and any sound recording you add. A recording can capture nearby voices, so please
+  avoid talking during it.
 - **Location:** see below.
 - **Activity:** swipes, matches, messages, estimates, appointments, jobs, reviews,
   Community posts, replies, votes and groups, blocks and reports.
+- **Profile views:** when an owner opens a mechanic's profile, we record which owner,
+  which mechanic and the day. See *Notifications* below.
+- **Last active time:** when you open the app, we record the time, at most once an hour.
+  We use it only to time notifications.
 - **End-of-job answers, if you give them:** what you paid or charged, how the price compared
   with the quote, whether only necessary work was done, whether the repair was explained, and
   the repairs done. Mechanic profiles show totals across several owners, never one job. What a
   mechanic says they did is shown to that job's owner. Amounts are not shown to anyone else.
 - **ID verification (mechanics, optional):** a photo of your government ID, a selfie of you
   holding it, and any certificates you add. See *ID verification* below.
-- **Device:** a push notification token and your notification settings.
+- **Device and notifications:** a push notification token, your notification settings, and a
+  record of each notification we send you.
 
 We do not use advertising or analytics tools, track you across other companies' apps or
 sites, or sell your personal information.
 
 ## How we use it
 
-To run the marketplace; show your problems and profile to relevant people; send messages
-and notifications; provide AI diagnosis if you agree; prevent abuse and enforce our Terms;
-send account email such as password recovery codes; and comply with the law.
+To run the marketplace; show your problems and profile to relevant people, ranked by how well
+a mechanic's services fit the request; send messages and notifications; provide AI diagnosis
+if you agree; prevent abuse and enforce our Terms; send account email such as password
+recovery codes; and comply with the law.
+
+## Notifications
+
+If you allow notifications, we tell you about activity that concerns you. Examples: a
+match or message, a mechanic interested in your problem, an owner interested in you, a
+quote, an appointment or a reminder, new jobs near you that fit your services, and how
+many owners viewed your profile. You can turn groups of notifications off in
+**Profile → Account & Security**, or turn all of them off in your phone's settings.
+
+- **What a notification can show:** names, a vehicle's year and model, the repair, a
+  rounded distance, a quote amount, or an appointment day and time. It can appear on your
+  lock screen. For example, when an owner shows interest in a mechanic, that mechanic may see
+  the owner's first name, vehicle, repair and rounded distance before they match.
+- **Profile views:** mechanics see only a count of owners who viewed their profile, never who.
+  We delete profile view records after 30 days.
+- **Delivery:** the text of each notification passes through Expo and Apple to reach your
+  device. We keep a record of what we sent, and the device token it went to, for 90 days,
+  so we don't send duplicates and can stop sending to devices that no longer exist.
 
 ## AI diagnosis
 
@@ -61,8 +90,13 @@ government ID, a selfie of you holding it, and, if you want, up to three trade c
   removed, we clear the submitted display name from the review and keep the
   result, dates, reviewer, and any reason or note given to you. We don't transcribe
   information from your ID, such as its number or your date of birth.
-- **The badge:** other signed-in users can see whether you are ID verified. Changing your
-  display name removes the badge, and you can verify again.
+- **Certificates:** if a reviewer checks a certificate you added, they record its type,
+  issuer, number (if any) and expiry date before the file is deleted. Your profile then shows
+  a "Certified · Verified" badge with the type, issuer, review date and expiry. Only you and
+  our reviewers can see the number and which reviewer checked it. We don't contact the issuer.
+- **The badges:** other signed-in users can see whether you are ID verified and any checked
+  certificate. A certificate stops showing after its expiry date. Changing your display name
+  removes both badges, and you can verify again.
 
 ## Location
 
@@ -79,9 +113,10 @@ vehicle. That ends if the match is cancelled, and never includes your profile po
 
 ## What other users can see
 
-Your name, photo and bio; for mechanics, your business details, ratings and whether you are
-ID verified; your problems,
-photos and approximate location; your Community activity; and whatever you send in a chat.
+Your name, photo and bio; for mechanics, your business details, services, where you work,
+provider-stated details, ratings, and your ID verified and certificate badges; your problems,
+the service you need, photos and approximate location; your Community activity; whatever you
+send in a chat; and the notification content described above.
 Photos may be accessible to anyone who has their web address, so don't include anything
 you wouldn't want shared, such as a license plate or home address.
 
@@ -102,7 +137,8 @@ We may also disclose information if the law requires it, or to protect someone's
 
 ## Keeping and deleting your data
 
-We keep your data until you delete it or your account. You can delete your account in
+We keep your data until you delete it or your account, except that profile view records are
+deleted after 30 days and notification records after 90 days. You can delete your account in
 **Profile → Account & Security → Delete account**.
 
 Deleting your account removes your profile, vehicles, problems, photos, recordings,
