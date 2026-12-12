@@ -23,7 +23,7 @@ const px = size * 16;
 <span class="portrait" style={`--size: ${size}rem`}>
   {
     person.photo ? (
-      <Image src={person.photo} alt="" widths={[px, px * 2, px * 3]} sizes={`${size}rem`} format="webp" quality={80} style={person.photoFocus && `object-position: ${person.photoFocus}`} />
+      <Image src={person.photo} alt="" widths={[px * 2, px * 4, px * 6]} sizes={`${size * 1.5}rem`} format="webp" quality={80} style={person.photoFocus && `transform-origin: ${person.photoFocus}`} />
     ) : (
       <span class="initials" aria-hidden="true">{initials}</span>
     )
@@ -33,6 +33,7 @@ const px = size * 16;
 <style>
   /* "Done" lamp framing a photo, in grayscale. */
   .portrait {
+    position: relative;
     flex: none;
     display: grid;
     place-items: center;
@@ -45,11 +46,16 @@ const px = size * 16;
   }
 
   .portrait img {
-    display: block;
+    /* Pinned to the ring: as a grid item, height: 100% didn't resolve and the box went tall and off-centre. */
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     filter: grayscale(1);
+    /* The photos are waist-up; zoom in to head and shoulders. */
+    transform: scale(1.5);
+    transform-origin: 50% 45%;
   }
 
   .initials {

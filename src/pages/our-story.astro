@@ -17,25 +17,6 @@ const ceo = story.ceoStory;
 <Base title="Our story" description="RevX.website is built by five UC San Diego students who learned the hard way that there were better options than the mechanic they went to.">
   <PageHead title="Our story" lede="RevX.website started at UC San Diego. The app is open today, and we're signing up local mechanics around campus first." photo={mazdaHero} focus="50% 50%" />
   <main>
-    <!-- Group photo: founders supply it -->
-    {
-      story.groupPhoto ? (
-        <section class="group">
-          <div class="wrap">
-            <Image class="group-photo" src={story.groupPhoto.src} alt={story.groupPhoto.alt} widths={[640, 1024, 1600]} sizes="(max-width: 1360px) 100vw, 82rem" format="webp" quality={78} />
-          </div>
-        </section>
-      ) : (
-        import.meta.env.DEV && (
-          <section class="group">
-            <div class="wrap">
-              <Placeholder need="Team group photo, landscape, on campus or with a car." />
-            </div>
-          </section>
-        )
-      )
-    }
-
     <!-- Why we started: the founder's own reason -->
     <section id="why">
       <div class="wrap">
@@ -122,6 +103,18 @@ const ceo = story.ceoStory;
         <header class="sec-head">
           <h2>The team</h2>
         </header>
+        <!-- Group photo above the org chart -->
+        <div class:list={{ 'team-split': story.groupPhoto }}>
+          {
+            story.groupPhoto ? (
+              <figure class="group-fig">
+                <Image class="group-photo" src={story.groupPhoto.src} alt={story.groupPhoto.alt} widths={[640, 1024, 1600]} sizes="(max-width: 1360px) 100vw, 82rem" format="webp" quality={78} />
+                <figcaption>{story.groupPhoto.caption}</figcaption>
+              </figure>
+            ) : (
+              import.meta.env.DEV && <Placeholder need="Team group photo, landscape, on campus or with a car." />
+            )
+          }
         <OrgChart label="The RevX.website team" portrait={5} stack>
           {(f: (typeof team)[number]) => (
             <>
@@ -146,6 +139,7 @@ const ceo = story.ceoStory;
             </>
           )}
         </OrgChart>
+        </div>
       </div>
     </section>
 
@@ -201,8 +195,39 @@ const ceo = story.ceoStory;
 </Base>
 
 <style>
+  .group-fig {
+    margin: 0;
+  }
+
   .bts {
     margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* A wide crop of the group photo heads the section; the org chart follows. */
+  .team-split {
+    display: grid;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .team-split .group-photo {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 80%; /* the people, not the sky */
+  }
+
+  /* Wider screens: a shorter band so the photo doesn't swallow the section. */
+  @media (min-width: 1000px) {
+    .team-split .group-photo {
+      aspect-ratio: 5 / 2;
+      object-position: 50% 65%;
+    }
+  }
+
+  .group-fig figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 
   #so-far {

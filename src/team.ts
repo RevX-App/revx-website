@@ -1,9 +1,9 @@
 import type { ImageMetadata } from 'astro';
-import stephPhoto from './assets/steph.jpg';
-import piqimPhoto from './assets/piqim.jpg';
-import eliotPhoto from './assets/eliot.jpg';
-import danielPhoto from './assets/daniel.jpg';
-import jayniePhoto from './assets/jaynie.jpeg';
+import stephPhoto from './assets/team/steph.jpeg';
+import piqimPhoto from './assets/team/piqim.jpeg';
+import eliotPhoto from './assets/team/eliot.jpeg';
+import danielPhoto from './assets/team/daniel.jpeg';
+import jayniePhoto from './assets/team/jaynie.jpeg';
 
 // Visible Home/Our story/Contact and the Organization markup come from this one list.
 // Order is the org chart's: founders left to right, then the crew left to right.
@@ -12,7 +12,7 @@ import jayniePhoto from './assets/jaynie.jpeg';
 export const team: {
   name: string;
   photo?: ImageMetadata; // missing = pending; Portrait shows initials
-  photoFocus?: string; // object-position when the face isn't centred
+  photoFocus?: string; // face centre in the square crop (x% y%); Portrait zooms in on it
   title: string;
   study: string;
   line?: string;
@@ -22,6 +22,7 @@ export const team: {
   {
     name: 'Mustaqim Bin Burhanuddin',
     photo: piqimPhoto,
+    photoFocus: '50% 42%',
     title: 'Co-Founder & CTO',
     study: "Math-CS '28",
     line: 'Product lead; built the app.',
@@ -31,6 +32,7 @@ export const team: {
   {
     name: 'Stephanie Kovalchuk-Lum',
     photo: stephPhoto,
+    photoFocus: '50% 47%',
     title: 'Founder & CEO',
     study: "Cog Sci, UI/UX Design '29",
     line: 'Bridging the gap between drivers and the mechanics they can trust.',
@@ -39,7 +41,7 @@ export const team: {
   {
     name: 'Jaynie Schnell',
     photo: jayniePhoto,
-    photoFocus: '58% 22%',
+    photoFocus: '44% 47%',
     title: 'Head of Marketing',
     study: "Clinical Psychology '27",
     line: 'Marketing works when you relate.',
@@ -49,6 +51,7 @@ export const team: {
   {
     name: 'Daniel Zhang',
     photo: danielPhoto,
+    photoFocus: '51% 47%',
     title: 'Lead Software Engineer',
     study: "AI '29",
     line: 'Builds the AI diagnosis: rule engine plus multimodal model.',
@@ -57,6 +60,7 @@ export const team: {
   {
     name: 'Eliot Boda',
     photo: eliotPhoto,
+    photoFocus: '50% 50%',
     title: 'Lead Software Engineer',
     study: "CS '28",
     line: 'Polishes the app: the UI details, fixes and finish.',
