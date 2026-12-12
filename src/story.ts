@@ -3,6 +3,7 @@ import type { Stop } from './components/BranchGraph.astro';
 import basementLogo from './assets/logos/basement.jpeg';
 import tritonWebDevLogo from './assets/logos/triton-web-dev.jpeg';
 import teamCall from './assets/story/team-call.jpg';
+import groupPhoto from './assets/team/team.jpeg';
 import brokenCar from './assets/story/broken-car.jpg';
 import stephPhoto from './assets/story/steph-oil-change.jpg';
 import stephVoice from './assets/story/steph-voice.m4a?url';
@@ -17,7 +18,7 @@ import stephVoice from './assets/story/steph-voice.m4a?url';
  * Press: none yet (2026-11-25). When real coverage exists, add an "In the press" list under Who's helped us.
  */
 export const story: {
-  groupPhoto?: { src: ImageMetadata; alt: string };
+  groupPhoto?: { src: ImageMetadata; alt: string; caption: string };
   ceoStory: {
     lead: string;
     note: { text: string[]; by: string }; // her voice note, lightly cleaned
@@ -70,6 +71,7 @@ export const story: {
     { name: 'More to come', label: 'Later', state: 'later', col: 7, lane: 'main', last: true },
   ],
   // Cropped to the video tiles only: the original shows the Meet link, tabs and internal notes.
+  groupPhoto: { src: groupPhoto, alt: 'The five RevX.website teammates standing together on the UC San Diego campus at golden hour.', caption: 'From left to right: Eliot, Steph, Piqim, Jaynie, Daniel.' },
   behindTheScenes: { src: teamCall, alt: 'RevX.website teammates on a Google Meet video call.' },
   // Confirmed by the founder 2026-11-24. Supporters, not investors: never say "backed by".
   helpers: [
