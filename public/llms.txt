@@ -22,7 +22,7 @@
 
 ## Team
 
-Five current UC San Diego students: Stephanie Kovalchuk-Lum (Founder & CEO), Mustaqim Bin Burhanuddin (Co-Founder & CTO), Eliot Boda (Lead Software Engineer), Daniel Zhang (Lead Software Engineer, AI diagnosis) and Jaynie Schnell (Head of Marketing). Helped by The Basement @ UCSD and Triton Web Developers, who built the website.
+Four current UC San Diego students: Mustaqim Bin Burhanuddin (Co-Founder & CEO), Stephanie Kovalchuk-Lum (Founder), Eliot Boda (CTO) and Jaynie Schnell (Head of Marketing). Helped by The Basement @ UCSD and Triton Web Developers, who built the website.
 
 ## Pages
 

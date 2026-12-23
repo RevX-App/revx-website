@@ -14,7 +14,7 @@ import { story } from '../story';
 const ceo = story.ceoStory;
 ---
 
-<Base title="Our story" description="RevX.website is built by five UC San Diego students who learned the hard way that there were better options than the mechanic they went to.">
+<Base title="Our story" description="RevX.website is built by four UC San Diego students who learned the hard way that there were better options than the mechanic they went to.">
   <PageHead title="Our story" lede="RevX.website started at UC San Diego. The app is open today, and we're signing up local mechanics around campus first." photo={mazdaHero} focus="50% 50%" />
   <main>
     <!-- Why we started: the founder's own reason -->
@@ -212,14 +212,14 @@ const ceo = story.ceoStory;
   .team-split .group-photo {
     aspect-ratio: 2 / 1;
     object-fit: cover;
-    object-position: 50% 80%; /* the people, not the sky */
+    object-position: 50% 70%; /* the people, not the sky */
   }
 
   /* Wider screens: a shorter band so the photo doesn't swallow the section. */
   @media (min-width: 1000px) {
     .team-split .group-photo {
       aspect-ratio: 5 / 2;
-      object-position: 50% 65%;
+      object-position: 50% 55%;
     }
   }
 

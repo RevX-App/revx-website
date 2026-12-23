@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import type { Stop } from './components/BranchGraph.astro';
 import basementLogo from './assets/logos/basement.jpeg';
 import tritonWebDevLogo from './assets/logos/triton-web-dev.jpeg';
+import danielPhoto from './assets/logos/daniel.jpeg';
 import teamCall from './assets/story/team-call.jpg';
 import groupPhoto from './assets/team/team.jpeg';
 import brokenCar from './assets/story/broken-car.jpg';
@@ -40,7 +41,7 @@ export const story: {
         "Every single time I accelerate, specifically in the lower gears like first and second, there's this little screeching sound. It just appeared, and it sounds like it's coming from the exhaust. I have two exhaust pipes, if I'm not wrong, so maybe they're scratching against each other? I don't know.",
         "Lowkey, I need someone to come to my driveway, 'cause I'm not trying to drive to a freaking mechanic shop.",
       ],
-      by: 'Stephanie Kovalchuk-Lum, Founder & CEO',
+      by: 'Stephanie Kovalchuk-Lum, Founder',
     },
     photo: { src: stephPhoto, alt: "Steph holding her car's old oil filter after her mobile mechanic changed it beside her car." },
     voice: {
@@ -55,7 +56,7 @@ export const story: {
       "When my car's suspension broke, I paid $4,000 for a full replacement because it felt like I had no choice. Later, a friend told me his mobile mechanic charges about half that for the same parts and labor.",
       "Most of us take a quote as it is and end up overpaying, and going to a mechanic is anxious because you never know what's fair. I don't want that to happen to anyone else.",
     ],
-    by: 'Mustaqim Bin Burhanuddin, Co-Founder & CTO',
+    by: 'Mustaqim Bin Burhanuddin, Co-Founder & CEO',
   },
   // Cropped below the car on the upper lift: its license plate isn't ours to publish.
   founderCar: { src: brokenCar, alt: "Mustaqim's car on the lift at the repair shop." },
@@ -71,11 +72,12 @@ export const story: {
     { name: 'More to come', label: 'Later', state: 'later', col: 7, lane: 'main', last: true },
   ],
   // Cropped to the video tiles only: the original shows the Meet link, tabs and internal notes.
-  groupPhoto: { src: groupPhoto, alt: 'The five RevX.website teammates standing together on the UC San Diego campus at golden hour.', caption: 'From left to right: Eliot, Steph, Piqim, Jaynie, Daniel.' },
+  groupPhoto: { src: groupPhoto, alt: 'The four RevX.website teammates standing together on the UC San Diego campus at golden hour.', caption: 'From left to right: Eliot, Steph, Piqim, Jaynie.' },
   behindTheScenes: { src: teamCall, alt: 'RevX.website teammates on a Google Meet video call.' },
   // Confirmed by the founder 2026-11-24. Supporters, not investors: never say "backed by".
   helpers: [
-    { name: 'The Basement @ UCSD', what: 'Helped us get started and connected the founders.', logo: basementLogo },
-    { name: 'Triton Web Developers', what: 'Built this website.', logo: tritonWebDevLogo },
+    { name: 'The Basement @ UCSD', what: 'Helped us get RevX.website off the ground, and connected the founders who started it.', logo: basementLogo },
+    { name: 'Triton Web Developers', what: 'A UC San Diego student team that builds websites for campus clubs and projects. They designed and built this website.', url: 'https://tritonwebdev.github.io/', logo: tritonWebDevLogo },
+    { name: 'Daniel Zhang', what: "Led the major overhaul of the app's frontend and built it out.", url: 'https://www.linkedin.com/in/daniel-zhang-78a2773a4/', logo: danielPhoto },
   ],
 };
