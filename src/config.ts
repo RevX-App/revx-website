@@ -20,7 +20,7 @@ export const SITE = {
   name: 'RevX.website',
   tagline: 'The mechanic at your door.',
   // "RevX" alone is a crossbow and an ad-tech firm in AI answers; always pair it with the category.
-  title: 'RevX.website: AI mechanic and mobile mechanics in San Diego',
+  title: 'RevX.website: the mobile mechanic at your door',
   description:
     'RevX.website is a San Diego car-repair marketplace. Describe the problem, get an AI mechanic\'s read on it, and match with a mobile mechanic who wants the job.',
 };
