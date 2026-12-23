@@ -22,7 +22,7 @@ export const SITE = {
   // "RevX" alone is a crossbow and an ad-tech firm in AI answers; always pair it with the category.
   title: 'RevX.website: the mobile mechanic at your door',
   description:
-    'RevX.website is a San Diego car-repair marketplace. Describe the problem, get an AI mechanic\'s read on it, and match with a mobile mechanic who wants the job.',
+    'RevX.website is a San Diego car-repair marketplace. Describe the problem and match with a mobile mechanic who wants the job.',
 };
 
 /** Mechanic recruitment copy, shared by Home's band and /mechanics so they can't drift. Approved 2026-11-24. */
