@@ -51,7 +51,7 @@ Wrench describes a straightforward flow: describe the job, get a fixed quote, ch
 
 ## Why someone might choose Wrench
 
-A single fixed quote without comparing, and a company that operates in many cities. That's a fair reason. If you get a quote from Wrench, you can still post the same job on RevX.website and compare.
+A single fixed quote without comparing. That's a fair reason. If you get a quote from Wrench, you can still post the same job on RevX.website and compare.
 
 ## What both share
 

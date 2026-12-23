@@ -24,6 +24,7 @@ No car-repair or mobile-mechanic company called Revoo was found. "REVOO" on Goog
 
 - Estimator gives a fair price range for a repair by vehicle and zip code. — https://repairpal.com/estimator
 - Certified shops agree to the RepairPal Fair Price Guarantee and offer at least a 12-month / 12,000-mile warranty. — https://repairpal.com/repairpal-fair-price-guarantee
+- Under the guarantee, the cost of a repair at a certified shop must not exceed the estimated range, for repairs that appear in the estimator. — https://repairpal.com/repairpal-fair-price-guarantee
 - RepairPal's network is certified repair shops you take the car to. — https://repairpal.com/repairpal-fair-price-guarantee
 
 ## Firestone Complete Auto Care (chain)

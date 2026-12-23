@@ -185,11 +185,12 @@ for (const slug of GUIDES) {
   for (const r of related) check(GUIDES.includes(r), `${slug}: related guide "${r}" does not exist`);
   const html = read(`dist/guides/${slug}.html`);
   if (!html) continue;
-  const article = (html.match(/<article class="guide"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const article = (html.match(/<article class="guide"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/[\u2018\u2019]/g, "'"); // the typographer curls O'Reilly
   const words = article.split(/\s+/).filter(Boolean).length;
   check(words >= 400, `${slug}: ${words} words, need 400`);
   check(!/\$\s?\d/.test(article), `${slug}: dollar amount in article`);
-  const named = COMPETITORS.filter((c) => article.includes(c));
+  // Title, description and FAQ (frontmatter) also reach the page, JSON-LD and llms-full.txt. Keep COMPETITORS in step with doc/seo-report/competitor-facts.md.
+  const named = COMPETITORS.filter((c) => article.includes(c) || fm.replace(/^(sources|competitors):[\s\S]*?(?=^\S)/gm, '').includes(c));
   if (named.length) {
     check(/^sources:\s*$/m.test(fm) && /^\s+-?\s*url:/m.test(fm), `${slug}: names ${named.join(', ')} without sources`);
     check(html.includes('Last checked:'), `${slug}: names ${named.join(', ')} without "Last checked"`);

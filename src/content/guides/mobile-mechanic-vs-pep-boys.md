@@ -10,7 +10,7 @@ sources:
 related: [mobile-mechanic-vs-firestone, battery-replacement-mobile-vs-pep-boys, mobile-mechanic-vs-repair-shop]
 faq:
   - q: Is a mobile mechanic better than Pep Boys?
-    a: For routine repairs, a mobile mechanic is usually more convenient because the work happens where the car is parked. Pep Boys is a good fit for tire work and jobs that need a lift.
+    a: For routine repairs, a mobile mechanic is usually more convenient because the work happens where the car is parked. A shop is a better fit for tire work and jobs that need a lift.
   - q: Does Pep Boys offer a free battery test?
     a: Pep Boys says it offers a free battery test at its stores, excluding hybrids, electric vehicles and hard-to-reach batteries. You need to bring the car in.
   - q: Can a mobile mechanic replace my battery at home?
@@ -19,7 +19,7 @@ faq:
     a: Post the problem on RevX.website and compare itemized quotes from verified mechanics who come to you.
 ---
 
-**For most routine repairs, a mobile mechanic beats driving to Pep Boys.** Pep Boys is a chain of service centers and parts stores where you bring the car in. A mobile mechanic comes to where the car already is. On RevX.website you post the problem, compare itemized quotes from verified mechanics, and pick the one you want.
+**For most routine repairs, a mobile mechanic beats driving to Pep Boys.** Pep Boys is a chain of service centers where you bring the car in. A mobile mechanic comes to where the car already is. On RevX.website you post the problem, compare itemized quotes from verified mechanics, and pick the one you want.
 
 ## How Pep Boys works
 

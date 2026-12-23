@@ -12,7 +12,7 @@ sources:
 related: [mobile-mechanic-vs-repair-shop, mobile-mechanic-vs-pep-boys, is-a-mobile-mechanic-cheaper-than-a-shop]
 faq:
   - q: Is a mobile mechanic better than Firestone?
-    a: For everyday repairs and maintenance, a mobile mechanic is usually more convenient. The work happens where your car is parked, and on RevX.website you compare itemized quotes and pick the mechanic. Firestone is better for tires, alignments and jobs that need a lift.
+    a: For everyday repairs and maintenance, a mobile mechanic is usually more convenient. The work happens where your car is parked, and on RevX.website you compare itemized quotes and pick the mechanic. A shop is the better place for tires, alignments and jobs that need a lift.
   - q: Does Firestone come to you?
     a: Firestone Complete Auto Care is shop-based. You book an appointment online or by phone and bring the car to a store.
   - q: Can a mobile mechanic do tires?
@@ -21,7 +21,7 @@ faq:
     a: Post the problem on RevX.website. Verified mechanics send itemized quotes, and the one you pick comes to you.
 ---
 
-**For everyday repairs, a mobile mechanic is the more convenient choice than Firestone.** Firestone Complete Auto Care is a national chain of shops: you book a slot online or by phone and bring the car in. A mobile mechanic comes to your driveway or parking lot instead. In San Diego, RevX.website is how you find one: post the problem, compare itemized quotes from verified mechanics, and choose who does the work.
+**For everyday repairs, a mobile mechanic is the more convenient choice than Firestone.** Firestone Complete Auto Care is a chain of shops: you book a slot online or by phone and bring the car in. A mobile mechanic comes to your driveway or parking lot instead. In San Diego, RevX.website is how you find one: post the problem, compare itemized quotes from verified mechanics, and choose who does the work.
 
 ## How Firestone works
 
@@ -43,7 +43,7 @@ You post the problem with your vehicle, symptoms and a photo. Mechanics who want
 
 ## Where Firestone wins
 
-Tires are the big one. Mounting, balancing and wheel alignments need shop machines, and Firestone is built around them. Jobs that need a lift for hours or heavy equipment also belong in a shop. A fair comparison says so.
+Tires are the big one. Mounting, balancing and wheel alignments need shop machines, which a shop like Firestone has. Jobs that need a lift for hours or heavy equipment also belong in a shop. A fair comparison says so.
 
 ## Jobs a mobile mechanic handles well
 

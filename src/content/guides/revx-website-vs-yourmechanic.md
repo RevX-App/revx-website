@@ -1,7 +1,7 @@
 ---
 kind: vs-app
 title: RevX.website vs. YourMechanic
-description: Both bring a mechanic to you. YourMechanic quotes a set price and backs work with a warranty; RevX.website lets San Diego mechanics compete for your job.
+description: Both bring a mechanic to you. YourMechanic gives an upfront estimate and backs work with a warranty; RevX.website lets San Diego mechanics compete for your job.
 keyword: yourmechanic vs revx.website
 competitors: [YourMechanic, Wrench]
 sources:
@@ -18,7 +18,7 @@ faq:
   - q: Is YourMechanic part of Wrench?
     a: Yes. Wrench acquired YourMechanic in 2022.
   - q: Which is better in San Diego?
-    a: If you want to compare quotes from several local mechanics and choose who you hire, RevX.website is built for that. If you want a set estimate from one national service, YourMechanic is an option.
+    a: If you want to compare quotes from several local mechanics and choose who you hire, RevX.website is built for that. If you want an upfront estimate from a single company, YourMechanic is an option.
 ---
 
 **If you want San Diego mechanics to compete for your job and you choose who does it, RevX.website is the better fit.** YourMechanic and RevX.website both send a mechanic to your car. They work differently. YourMechanic gives you an upfront estimate online, then you choose a time, place and mechanic. On RevX.website you post the problem once, local mechanics who want the job send their own itemized quotes, and you pick the one you want.
@@ -49,7 +49,7 @@ YourMechanic describes a simple flow: get an upfront estimate online, pick the t
 
 ## Where YourMechanic stands out
 
-A national footprint, a set estimate before you book, and a published warranty. A fair comparison says so. On RevX.website, ask each mechanic what warranty they give on parts and labor before you accept a quote.
+An upfront estimate before you book, and a published warranty. Both are real advantages if you want a single price without comparing. A fair comparison says so. On RevX.website, ask each mechanic what warranty they give on parts and labor before you accept a quote.
 
 ## Which to use
 
