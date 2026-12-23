@@ -146,7 +146,7 @@ const sitemap = read('dist/sitemap.xml');
 for (const path of Object.values(NAV)) check(sitemap.includes(`<loc>https://revx.website${path === '/' ? '/' : path}</loc>`), `sitemap: missing ${path}`);
 
 // AI-facing guides (spec 2026-12-23): one page per Markdown file, all listed on /guides.
-check(GUIDES.length > 0, 'guides: none found');
+check(GUIDES.length === 100, `guides: ${GUIDES.length}, expected 100`);
 for (const slug of GUIDES) {
   check(/^[a-z0-9-]+$/.test(slug), `guides: bad slug ${slug}`);
   const html = read(`dist/guides/${slug}.html`);
@@ -180,7 +180,9 @@ for (const slug of GUIDES) {
     check(v && !seen[k].has(v), `${slug}: ${k} ${v ? `duplicates ${seen[k].get(v)}` : 'missing'}`);
     seen[k].set(v, slug);
   }
-  for (const r of list(fm, 'related')) check(GUIDES.includes(r), `${slug}: related guide "${r}" does not exist`);
+  const related = list(fm, 'related');
+  check(related.length >= 2 && related.length <= 4, `${slug}: ${related.length} related guides, need 2–4`);
+  for (const r of related) check(GUIDES.includes(r), `${slug}: related guide "${r}" does not exist`);
   const html = read(`dist/guides/${slug}.html`);
   if (!html) continue;
   const article = (html.match(/<article class="guide"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
