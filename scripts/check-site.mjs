@@ -157,6 +157,11 @@ for (const slug of GUIDES) {
   check(read('dist/guides.html').includes(`href="/guides/${slug}"`), `/guides: missing ${slug}`);
 }
 
+for (const page of ALL) check(read(`dist/${page}.html`).includes('href="/guides"'), `${page}: footer has no Guides link`);
+check(sitemap.includes('<loc>https://revx.website/guides</loc>'), 'sitemap: /guides missing');
+for (const slug of GUIDES) check(sitemap.includes(`/guides/${slug}</loc>`), `sitemap: ${slug} missing`);
+check(llms.includes('## Guides') && llms.includes('https://revx.website/llms-full.txt'), 'llms.txt: Guides section missing');
+
 if (fails.length) {
   console.error(`check-site: ${fails.length} failure(s)\n- ${fails.join('\n- ')}`);
   process.exit(1);
