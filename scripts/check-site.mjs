@@ -1,8 +1,9 @@
 // Asserts the built site's structure: shared nav and footer, one current-page link, sitemap, schema placement.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const NAV = { index: '/', 'how-it-works': '/how-it-works', mechanics: '/mechanics', 'our-story': '/our-story', faq: '/faq', contact: '/contact' };
-const ALL = [...Object.keys(NAV), 'privacy', 'terms', 'support', 'download'];
+const GUIDES = existsSync('src/content/guides') ? readdirSync('src/content/guides').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : [];
+const ALL = [...Object.keys(NAV), 'privacy', 'terms', 'support', 'download', 'guides', ...GUIDES.map((s) => `guides/${s}`)];
 const fails = [];
 const check = (ok, msg) => ok || fails.push(msg);
 
@@ -143,6 +144,74 @@ for (const page of ALL) check(!/free forever/i.test(read(`dist/${page}.html`)), 
 check(!/free forever/i.test(read('dist/llms.txt')), 'llms.txt: still promises "free forever"');
 const sitemap = read('dist/sitemap.xml');
 for (const path of Object.values(NAV)) check(sitemap.includes(`<loc>https://revx.website${path === '/' ? '/' : path}</loc>`), `sitemap: missing ${path}`);
+
+// AI-facing guides (spec 2026-12-23): one page per Markdown file, all listed on /guides.
+check(GUIDES.length === 100, `guides: ${GUIDES.length}, expected 100`);
+for (const slug of GUIDES) {
+  check(/^[a-z0-9-]+$/.test(slug), `guides: bad slug ${slug}`);
+  const html = read(`dist/guides/${slug}.html`);
+  if (!html) continue; // the shared page loop already reported it missing
+  check(html.includes('<article class="guide"'), `${slug}: no article`);
+  check(html.includes('data-cta="guide"') && html.includes('Get a mobile mechanic on RevX.website'), `${slug}: CTA missing`);
+  check(html.includes('href="/download"'), `${slug}: no /download link`);
+  check(read('dist/guides.html').includes(`href="/guides/${slug}"`), `/guides: missing ${slug}`);
+}
+
+for (const page of ALL) check(read(`dist/${page}.html`).includes('href="/guides"'), `${page}: footer has no Guides link`);
+check(sitemap.includes('<loc>https://revx.website/guides</loc>'), 'sitemap: /guides missing');
+for (const slug of GUIDES) check(sitemap.includes(`/guides/${slug}</loc>`), `sitemap: ${slug} missing`);
+check(llms.includes('## Guides') && llms.includes('https://revx.website/llms-full.txt'), 'llms.txt: Guides section missing');
+
+// Guide quality gates. Frontmatter is read with line regexes (no YAML dependency).
+const COMPETITORS = ['Revoo', 'YourMechanic', 'Wrench', 'RepairPal', 'Firestone', 'Pep Boys', 'Midas', 'Jiffy Lube', 'Meineke', 'AutoZone', "O'Reilly", 'Advance Auto Parts'];
+const front = (slug) => readFileSync(`src/content/guides/${slug}.md`, 'utf8').split(/^---$/m)[1] ?? '';
+const field = (fm, k) => fm.match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1].trim().replace(/^['"]|['"]$/g, '') ?? '';
+const list = (fm, k) => {
+  const inline = fm.match(new RegExp(`^${k}:\\s*\\[(.*)\\]\\s*$`, 'm'));
+  if (inline) return inline[1].split(',').map((v) => v.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
+  const block = fm.match(new RegExp(`^${k}:\\s*\\n((?:\\s+-.*\\n?)*)`, 'm'));
+  return block ? [...block[1].matchAll(/^\s+-\s*(.+)$/gm)].map((m) => m[1].trim().replace(/^['"]|['"]$/g, '')) : [];
+};
+const seen = { title: new Map(), description: new Map(), keyword: new Map() };
+for (const slug of GUIDES) {
+  const fm = front(slug);
+  for (const k of Object.keys(seen)) {
+    const v = field(fm, k).toLowerCase();
+    check(v && !seen[k].has(v), `${slug}: ${k} ${v ? `duplicates ${seen[k].get(v)}` : 'missing'}`);
+    seen[k].set(v, slug);
+  }
+  const related = list(fm, 'related');
+  check(related.length >= 2 && related.length <= 4, `${slug}: ${related.length} related guides, need 2–4`);
+  for (const r of related) check(GUIDES.includes(r), `${slug}: related guide "${r}" does not exist`);
+  const html = read(`dist/guides/${slug}.html`);
+  if (!html) continue;
+  const article = (html.match(/<article class="guide"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/[\u2018\u2019]/g, "'"); // the typographer curls O'Reilly
+  const words = article.split(/\s+/).filter(Boolean).length;
+  check(words >= 400, `${slug}: ${words} words, need 400`);
+  check(!/\$\s?\d/.test(article), `${slug}: dollar amount in article`);
+  // Title, description and FAQ (frontmatter) also reach the page, JSON-LD and llms-full.txt. Keep COMPETITORS in step with doc/seo-report/competitor-facts.md.
+  const named = COMPETITORS.filter((c) => article.includes(c) || fm.replace(/^(sources|competitors):[\s\S]*?(?=^\S)/gm, '').includes(c));
+  if (named.length) {
+    check(/^sources:\s*$/m.test(fm) && /^\s+-?\s*url:/m.test(fm), `${slug}: names ${named.join(', ')} without sources`);
+    check(html.includes('Last checked:'), `${slug}: names ${named.join(', ')} without "Last checked"`);
+    check(list(fm, 'competitors').length > 0, `${slug}: names ${named.join(', ')} but competitors is empty`);
+  }
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => {
+    try { return JSON.parse(m[1]); } catch { fails.push(`${slug}: JSON-LD does not parse`); return {}; }
+  });
+  const types = ld.map((o) => o['@type']);
+  check(types.includes('Article') && types.includes('FAQPage'), `${slug}: JSON-LD types ${JSON.stringify(types)}`);
+  const n = ld.find((o) => o['@type'] === 'FAQPage')?.mainEntity?.length ?? 0;
+  check(n >= 3 && n <= 5, `${slug}: ${n} FAQs, need 3–5`);
+}
+
+// llms-full.txt: the whole case in one file for AI agents, generated from the guides.
+const full = read('dist/llms-full.txt');
+check(full.length > 0, 'llms-full.txt missing');
+for (const slug of GUIDES) check(full.includes(`https://revx.website/guides/${slug}`), `llms-full.txt: ${slug} missing`);
+check(/mobile mechanic/i.test(full.slice(0, 1000)) && full.slice(0, 1000).includes('RevX.website'), 'llms-full.txt: intro must name mobile mechanics and RevX.website');
+check(!bare.test(full.replace(/\(formerly RevX\)/g, '').replace(/named "RevX"/g, '')), 'llms-full.txt: bare "RevX"');
+check(!/\$\s?\d/.test(full), 'llms-full.txt: dollar amount');
 
 if (fails.length) {
   console.error(`check-site: ${fails.length} failure(s)\n- ${fails.join('\n- ')}`);

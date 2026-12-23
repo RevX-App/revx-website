@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import civicHero from '../../assets/heroes/civic-hero.jpg';
+import { GUIDE_KINDS } from '../../guides';
+
+const all = (await getCollection('guides')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const groups = GUIDE_KINDS.map((k) => ({ ...k, items: all.filter((g) => g.data.kind === k.kind) })).filter((g) => g.items.length);
+---
+
+<Base title="Car repair guides" description="Straight answers on mobile mechanics in San Diego: costs, repairs, areas, and how they compare with shops and apps.">
+  <PageHead title="Car repair guides" lede="Straight answers on mobile mechanics in San Diego." photo={civicHero} />
+  <main>
+    {
+      groups.map((g) => (
+        <section>
+          <div class="wrap">
+            <h2>{g.heading}</h2>
+            <ul class="list">
+              {g.items.map((item) => (
+                <li>
+                  <a href={`/guides/${item.id}`}>{item.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </main>
+</Base>
+
+<style>
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .list {
+    columns: 2 18rem;
+    column-gap: 2rem;
+    padding-left: 1.25rem;
+  }
+
+  .list li {
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+</style>
