@@ -1,8 +1,9 @@
 // Asserts the built site's structure: shared nav and footer, one current-page link, sitemap, schema placement.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const NAV = { index: '/', 'how-it-works': '/how-it-works', mechanics: '/mechanics', 'our-story': '/our-story', faq: '/faq', contact: '/contact' };
-const ALL = [...Object.keys(NAV), 'privacy', 'terms', 'support', 'download'];
+const GUIDES = existsSync('src/content/guides') ? readdirSync('src/content/guides').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : [];
+const ALL = [...Object.keys(NAV), 'privacy', 'terms', 'support', 'download', 'guides', ...GUIDES.map((s) => `guides/${s}`)];
 const fails = [];
 const check = (ok, msg) => ok || fails.push(msg);
 
@@ -143,6 +144,18 @@ for (const page of ALL) check(!/free forever/i.test(read(`dist/${page}.html`)), 
 check(!/free forever/i.test(read('dist/llms.txt')), 'llms.txt: still promises "free forever"');
 const sitemap = read('dist/sitemap.xml');
 for (const path of Object.values(NAV)) check(sitemap.includes(`<loc>https://revx.website${path === '/' ? '/' : path}</loc>`), `sitemap: missing ${path}`);
+
+// AI-facing guides (spec 2026-12-23): one page per Markdown file, all listed on /guides.
+check(GUIDES.length > 0, 'guides: none found');
+for (const slug of GUIDES) {
+  check(/^[a-z0-9-]+$/.test(slug), `guides: bad slug ${slug}`);
+  const html = read(`dist/guides/${slug}.html`);
+  if (!html) continue; // the shared page loop already reported it missing
+  check(html.includes('<article class="guide"'), `${slug}: no article`);
+  check(html.includes('data-cta="guide"') && html.includes('Get a mobile mechanic on RevX.website'), `${slug}: CTA missing`);
+  check(html.includes('href="/download"'), `${slug}: no /download link`);
+  check(read('dist/guides.html').includes(`href="/guides/${slug}"`), `/guides: missing ${slug}`);
+}
 
 if (fails.length) {
   console.error(`check-site: ${fails.length} failure(s)\n- ${fails.join('\n- ')}`);

@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import civicHero from '../../assets/heroes/civic-hero.jpg';
+import { APP_URL } from '../../config';
+import { GUIDE_CTA } from '../../guides';
+
+export async function getStaticPaths() {
+  const all = await getCollection('guides');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+const { entry, all } = Astro.props;
+const { title, description, faq, sources, competitors, related } = entry.data;
+const { Content } = await render(entry);
+const url = new URL(`/guides/${entry.id}`, Astro.site).href;
+const relatedGuides = related.map((s) => all.find((g) => g.id === s)).filter((g) => g !== undefined);
+const lastChecked = sources?.length
+  ? new Date(Math.max(...sources.map((s) => s.checked.getTime()))).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  : null;
+
+const publisher = { '@type': 'Organization', name: 'RevX.website', url: 'https://revx.website/' };
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url, publisher, author: publisher },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <PageHead title={title} lede={description} photo={civicHero} />
+  <main>
+    <section>
+      <div class="wrap">
+        <article class="guide">
+          <Content />
+          {competitors?.length && lastChecked && <p class="checked">Last checked: {lastChecked}</p>}
+        </article>
+
+        <p class="cta">
+          <a class="btn btn-primary" data-cta="guide" href={APP_URL}>{GUIDE_CTA}</a>
+          <a class="btn btn-ghost" href="/download">Get the app</a>
+        </p>
+
+        <h2>Questions</h2>
+        <dl class="faq">
+          {faq.map(({ q, a }) => (
+            <div>
+              <dt>{q}</dt>
+              <dd>{a}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {sources?.length && (
+          <>
+            <h2>Sources</h2>
+            <ul class="sources">
+              {sources.map((s) => <li><a href={s.url} rel="nofollow noopener">{s.url}</a></li>)}
+            </ul>
+          </>
+        )}
+
+        <nav class="more" aria-label="More guides">
+          <h2>More guides</h2>
+          <ul>
+            {relatedGuides.map((g) => <li><a href={`/guides/${g.id}`}>{g.data.title}</a></li>)}
+            <li><a href="/how-it-works">How RevX.website works</a></li>
+            <li><a href="/guides">All guides</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .guide {
+    max-width: 48rem;
+  }
+
+  .guide :global(h2) {
+    margin: 2rem 0 0.75rem;
+  }
+
+  .guide :global(p),
+  .guide :global(li) {
+    color: var(--body);
+    max-width: 62ch;
+  }
+
+  .checked {
+    font-size: 0.875rem;
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .faq {
+    max-width: 48rem;
+    margin: 0 0 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .faq div {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .faq dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    color: var(--heading);
+  }
+
+  .faq dd {
+    margin: 0.5rem 0 0;
+    color: var(--body);
+    max-width: 62ch;
+  }
+
+  .sources {
+    margin-bottom: 2.5rem;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+  }
+
+  .more ul {
+    padding-left: 1.25rem;
+  }
+</style>
