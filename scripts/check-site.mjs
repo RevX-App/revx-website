@@ -53,7 +53,7 @@ for (const q of QA) {
 for (const s of STEPS) check(home.includes(s), `index: missing step "${s}"`);
 check(!home.includes('data-demo'), 'index: hero demo still present');
 // P3: trust section opens with the team, links to the full trust group.
-const TRUST = ['Why trust RevX.website?', 'five UC San Diego students', 'Mechanics are verified', 'Quotes you can read', 'Nothing happens without both of you', 'Reviews you can believe', 'Payment and problems', 'href="/faq#trust"', 'Meet the team'];
+const TRUST = ['Why trust RevX.website?', 'four UC San Diego students', 'Mechanics are verified', 'Quotes you can read', 'Nothing happens without both of you', 'Reviews you can believe', 'Payment and problems', 'href="/faq#trust"', 'Meet the team'];
 for (const t of TRUST) check(home.includes(t), `index: trust section missing ${t}`);
 // Home owns #trust now; the old-anchor script must not bounce it to another page.
 check(!/const to = \{[^}]*\btrust:/.test(home), 'index: /#trust still redirects away');
@@ -75,7 +75,7 @@ for (const t of ['Earnings', 'Flexibility', 'Customers', 'Fair access']) check(r
 check(!/Irvin calicut|CC BY-SA|illustrative/.test(read('dist/mechanics.html')), 'mechanics: stock photo or credit still present');
 // P5: Our Story sections, real titles, and no dev-only placeholder in the build.
 const story = read('dist/our-story.html');
-for (const t of ["Why we started", "How we're building it", 'The team', "Who's helped us", 'The Basement', 'Triton Web Developers', 'Founder &amp; CEO', 'Co-Founder &amp; CTO', 'Lead Software Engineer', 'Marketing works when you relate.', 'Want to help?'])
+for (const t of ["Why we started", "How we're building it", 'The team', "Who's helped us", 'The Basement', 'Triton Web Developers', 'Co-Founder &amp; CEO', 'CTO', 'Head of Marketing', 'Leads the team and makes the executive calls', 'Want to help?'])
   check(story.includes(t.replace("'", '&#39;')) || story.includes(t), `our-story: missing "${t}"`);
 // 2026-11-28: Steph's story with her voice note inline above her quote (no modal).
 for (const t of ['Piqim, I need RevX to work.', 'data-voice', 'steph-voice', "Steph holding her car&#39;s old oil filter"])

@@ -43,7 +43,7 @@ export const team: {
     photoFocus: '50% 50%',
     title: 'CTO',
     study: "CS '28",
-    line: "Product lead; builds the technical solutions behind RevX's goals.",
+    line: "Product lead; builds the technical solutions behind RevX.website's goals.",
     linkedin: 'https://www.linkedin.com/in/eliotboda/',
     site: 'https://eliotboda.dev/',
   },
