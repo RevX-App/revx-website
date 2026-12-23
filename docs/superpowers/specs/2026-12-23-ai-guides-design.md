@@ -109,7 +109,26 @@ The remaining ~10 service pages are the builder's call from the measured list (e
 
 - The visual layout of a guide page (reuse existing page styles), how related guides are chosen, batch sizes and order.
 
-## Open: founders to answer
+## Decided by the founder (2026-12-23)
 
-- SE Ranking volumes for the new keywords (needs the SE Ranking connector signed in).
-- Who reads each batch before it reaches main.
+- All 25 areas are covered by mechanics; keep every area page.
+- All ~100 guides go live together in one release, gated only by `npm run check` (no batch-by-batch human review). The "person reads a sample of each batch" step above is dropped.
+
+- `llms-full.txt` is drafted by Claude and read once by a founder before launch; it ships with the pages.
+- If a competitor fact can't be sourced, keep the page and say only what is sourced. Drop a page only if the company can't be identified.
+- No dollar prices anywhere. Argue convenience, upfront quotes and no shop markup on the visit instead.
+- Flat URLs: `/guides/<slug>`, keyword in the slug.
+- English only for this launch.
+- Measurement: before launch, record a baseline of ~20 fixed questions asked to ChatGPT, Perplexity and Google AI (who gets named and cited); repeat at 30 and 90 days. Save in `doc/seo-report/`.
+- One release: if `npm run check` fails, fix and ship all ~100 together, never a partial set.
+- Every competitor page shows "Last checked: <date>" (from `sources`); re-check competitor facts every 6 months.
+
+- The founder who asked for this reads `llms-full.txt`; the build stops for that read before release.
+- Claude drafts the ~20 baseline questions (from the keyword list and comparisons); the founder approves them with the plan.
+- Claude runs the baseline and the 30/90-day repeats in the founder's Chrome (logged-in ChatGPT and Perplexity, plus Google), saving each answer with its date.
+- A scheduled cloud agent runs every 6 months, re-checks competitor sources and opens a GitHub issue listing changed claims. It never edits pages.
+- SE Ranking is skipped: the last ~10 service pages are picked by judgement from the measured list.
+
+## Open
+
+- Nothing.
