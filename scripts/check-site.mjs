@@ -202,6 +202,14 @@ for (const slug of GUIDES) {
   check(n >= 3 && n <= 5, `${slug}: ${n} FAQs, need 3–5`);
 }
 
+// llms-full.txt: the whole case in one file for AI agents, generated from the guides.
+const full = read('dist/llms-full.txt');
+check(full.length > 0, 'llms-full.txt missing');
+for (const slug of GUIDES) check(full.includes(`https://revx.website/guides/${slug}`), `llms-full.txt: ${slug} missing`);
+check(/mobile mechanic/i.test(full.slice(0, 1000)) && full.slice(0, 1000).includes('RevX.website'), 'llms-full.txt: intro must name mobile mechanics and RevX.website');
+check(!bare.test(full.replace(/\(formerly RevX\)/g, '').replace(/named "RevX"/g, '')), 'llms-full.txt: bare "RevX"');
+check(!/\$\s?\d/.test(full), 'llms-full.txt: dollar amount');
+
 if (fails.length) {
   console.error(`check-site: ${fails.length} failure(s)\n- ${fails.join('\n- ')}`);
   process.exit(1);
